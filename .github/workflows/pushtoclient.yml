@@ -1,0 +1,61 @@
+name: Auto Push to Client Repo
+on:
+  push:
+    branches:
+      - main
+jobs:
+  sync-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Dev Repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1  # Only need latest commit
+          persist-credentials: false
+          path: local-repo
+          
+      - name: Setup Git
+        run: |
+          git config --global user.name "tekxai125"
+          git config --global user.email "developer@tekxai.com"
+      
+      - name: Get Latest Commit Message
+        id: commit_msg
+        run: |
+          cd local-repo
+          COMMIT_MSG=$(git log -1 --pretty=%B)
+          echo "message<<EOF" >> $GITHUB_OUTPUT
+          echo "$COMMIT_MSG" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+      
+      - name: Checkout Client Repo
+        env:
+          CLIENT_TOKEN: ${{ secrets.CLIENT_REPO_TOKEN }}
+        run: |
+          git clone https://x-access-token:${CLIENT_TOKEN}@github.com/dalexritch/Loadout-Development.git client-repo
+          cd client-repo
+          git checkout frontend 2>/dev/null || git checkout -b frontend
+      
+      - name: Sync Code and Commit
+        env:
+          COMMIT_MSG: ${{ steps.commit_msg.outputs.message }}
+        run: |
+          cd client-repo
+          find . -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
+          rsync -av --exclude='.git' --exclude='.github/workflows' ../local-repo/ ./
+          git add -A
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "$COMMIT_MSG"
+            echo "✅ Created new commit with message: $COMMIT_MSG"
+          fi
+      
+      - name: Push to Client Repo
+        env:
+          CLIENT_TOKEN: ${{ secrets.CLIENT_REPO_TOKEN }}
+        run: |
+          cd client-repo
+          git push https://x-access-token:${CLIENT_TOKEN}@github.com/dalexritch/Loadout-Development.git HEAD:frontend --force
+          
+          echo "✅ Successfully pushed fresh commit to frontend as tekxai125!"

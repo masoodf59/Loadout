@@ -1,0 +1,253 @@
+import Gun from "@assets/Images/Gun (1).png";
+import { heartFilled } from "@components/Global/Icon";
+
+export type Product = {
+  id: number;
+  featured: boolean;
+  favorite: string;
+  images: any;
+  imagesCount: number;
+  category: string;
+  title: string;
+  description: string;
+  price: number;
+  seller: {
+    image: string;
+    name: string;
+    rating: number;
+    plan: string;
+  };
+  location: string;
+  time: string;
+};
+
+export const ProductData: Product[] = [
+  {
+    id: 1,
+    featured: true,
+    favorite: heartFilled,
+    images: Gun,
+    imagesCount: 5,
+    category: "Firearm",
+    title: "Glock 19 Gen5 — 9mm Compact",
+    description: "Reliable and compact handgun, perfect for concealed carry. Slight holster wear but in excellent mechanical condition.",
+    price: 699.99,
+    seller: {
+      image: Gun,
+      name: "TacticalDeals",
+      rating: 4.9,
+      plan: "Pro",
+    },
+    location: "Phoenix, AZ",
+    time: "2h ago",
+  },
+  {
+    id: 2,
+    featured: false,
+    favorite: heartFilled,
+    image: Gun,
+    imagesCount: 8,
+    category: "Firearm",
+    title: "Sig Sauer P320 XCompact — 9mm",
+    description: "Upgraded with Trijicon night sights and comes with two 15-round magazines. Minimal use, great for EDC.",
+    price: 849.00,
+    seller: {
+      image: Gun,
+      name: "DesertArms",
+      rating: 4.5,
+      plan: "Standard",
+    },
+    location: "Las Vegas, NV",
+    time: "5h ago",
+  },
+  {
+    id: 3,
+    featured: true,
+    favorite: heartFilled,
+    image: Gun,
+    imagesCount: 6,
+    category: "Firearm",
+    title: "Smith & Wesson — 9mm",
+    description: "Factory new. Comes with factory box, manual, and two magazines. Ideal for everyday carry.",
+    price: 529.99,
+    seller: {
+      image: Gun,
+      name: "EliteFirearms",
+      rating: 4.7,
+      plan: "Pro",
+    },
+    location: "Austin, TX",
+    time: "1d ago",
+  },
+  {
+    id: 4,
+    featured: false,
+    favorite: heartFilled,
+    image: Gun,
+    imagesCount: 4,
+    category: "Firearm",
+    title: "Ruger GP100 — .357 Magnum",
+    description: "Revolver in excellent condition. Wood grip, 6-inch barrel. Includes leather holster and ammo box.",
+    price: 750.00,
+    seller: {
+      image: Gun,
+      name: "IronSight",
+      rating: 4.3,
+      plan: "Buyer/Seller",
+    },
+    location: "Denver, CO",
+    time: "3d ago",
+  },
+  {
+    id: 5,
+    featured: true,
+    favorite: heartFilled,
+    image: Gun,
+    imagesCount: 9,
+    category: "Firearm",
+    title: "Beretta 92FS — 9mm Full Size",
+    description: "Italian-made Beretta with a smooth trigger and iconic open-slide design. Comes with 3 mags.",
+    price: 699.00,
+    seller: {
+      image: Gun,
+      name: "BerettaBros",
+      rating: 4.8,
+      plan: "Pro",
+    },
+    location: "Miami, FL",
+    time: "6h ago",
+  },
+  {
+    id: 6,
+    featured: false,
+    favorite: heartFilled,
+    image: Gun,
+    imagesCount: 7,
+    category: "Firearm",
+    title: "Springfield Hellcat OSP — 9mm",
+    description: "Optics-ready subcompact pistol. 13+1 capacity, very clean, less than 200 rounds fired.",
+    price: 599.99,
+    seller: {
+      image: Gun,
+      name: "UrbanTactix",
+      rating: 4.2,
+      plan: "Standard",
+    },
+    location: "Chicago, IL",
+    time: "4h ago",
+  },
+  {
+    id: 7,
+    featured: true,
+    favorite: heartFilled,
+    image: Gun,
+    imagesCount: 10,
+    category: "Firearm",
+    title: "FN Five-seveN MRD — 5.7x28mm",
+    description: "Modern MRD-ready pistol. Flat shooting with minimal recoil. Includes case, manuals, and red dot plate.",
+    price: 1150.00,
+    seller: {
+      image: Gun,
+      name: "TopTierToys",
+      rating: 4.6,
+      plan: "Buyer/Seller",
+    },
+    location: "San Diego, CA",
+    time: "9h ago",
+  },
+  {
+    id: 8,
+    featured: false,
+    favorite: heartFilled,
+    image: Gun,
+    imagesCount: 3,
+    category: "Firearm",
+    title: "CZ Shadow 2 — 9mm  Pistol",
+    description: "Tuned trigger, fiber optic front sight, and slide cuts. Perfect for USPSA or IDPA. Less than 500 rounds fired.",
+    price: 1299.99,
+    seller: {
+      image: Gun,
+      name: "PrecisionShooting",
+      rating: 4.9,
+      plan: "Pro",
+    },
+    location: "Atlanta, GA",
+    time: "1d ago",
+  },
+  {
+    id: 9,
+    featured: true,
+    favorite: heartFilled,
+    image: Gun,
+    imagesCount: 5,
+    category: "Firearm",
+    title: "Glock 19 Gen5 — 9mm Compact",
+    description: "Reliable and compact handgun, perfect for concealed carry. Slight holster wear but in excellent mechanical condition.",
+    price: 699.99,
+    seller: {
+      image: Gun,
+      name: "TacticalDeals",
+      rating: 4.9,
+      plan: "Pro",
+    },
+    location: "Phoenix, AZ",
+    time: "2h ago",
+  },
+  {
+    id: 10,
+    featured: false,
+    favorite: heartFilled,
+    image: Gun,
+    imagesCount: 8,
+    category: "Firearm",
+    title: "Sig Sauer P320 XCompact — 9mm",
+    description: "Upgraded with Trijicon night sights and comes with two 15-round magazines. Minimal use, great for EDC.",
+    price: 849.00,
+    seller: {
+      image: Gun,
+      name: "DesertArms",
+      rating: 4.5,
+      plan: "Standard",
+    },
+    location: "Las Vegas, NV",
+    time: "5h ago",
+  },
+  {
+    id: 11,
+    featured: true,
+    favorite: heartFilled,
+    image: Gun,
+    imagesCount: 6,
+    category: "Firearm",
+    title: "Smith & Wesson — 9mm",
+    description: "Factory new. Comes with factory box, manual, and two magazines. Ideal for everyday carry.",
+    price: 529.99,
+    seller: {
+      image: Gun,
+      name: "EliteFirearms",
+      rating: 4.7,
+      plan: "Pro",
+    },
+    location: "Austin, TX",
+    time: "1d ago",
+  },
+  {
+    id: 12,
+    featured: false,
+    favorite: heartFilled,
+    image: Gun,
+    imagesCount: 4,
+    category: "Firearm",
+    title: "Ruger GP100 — .357 Magnum",
+    description: "Revolver in excellent condition. Wood grip, 6-inch barrel. Includes leather holster and ammo box.",
+    price: 750.00,
+    seller: {
+      image: Gun,
+      name: "IronSight",
+      rating: 4.3,
+      plan: "Buyer/Seller",
+    },
+    location: "Denver, CO",
+    time: "3d ago",
+  },
+];

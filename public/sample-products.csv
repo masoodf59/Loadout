@@ -1,0 +1,4 @@
+title,price,shipping_terms,zip_code,lat,lng,description,images,what_include,category_id,term_Options,agree,confirm
+"Vintage Leather Jacket","129.99","[""Standard Shipping"",""Express Delivery""]","90210",34.0522,-118.2437,"Genuine leather vintage jacket in excellent condition. Size Medium.","[""image1.jpg"",""image2.jpg""]","Original tags and dust bag","5","30-day return policy",true,true
+"Antique Wooden Desk","249.50","[""Standard Shipping"",""Express Delivery""]","10001",40.7128,-74.0060,"Beautiful antique wooden desk with intricate carvings. Perfect for home office.","[""image1.jpg"",""image2.jpg""]","Desk key and assembly instructions","12","30-day return policy",true,true
+"Bluetooth Headphones","89.95","[""Standard Shipping"",""Express Delivery""]","60601",41.8781,-87.6298,"Noise-cancelling wireless headphones with 30-hour battery life.","[""image1.jpg"",""image2.jpg""]","USB charging cable and ear tips","8","30-day return policy",true,true
